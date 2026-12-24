@@ -65,4 +65,4 @@ lint: ## Run the prek hooks on all files
 .PHONY: serve
 serve: ## Serve the game on http://localhost:8000 (override with PORT=<port>)
 	@echo -e "$(INFO)$(INFO_COLOR)[Serve] http://localhost:$(PORT) (Ctrl-C to stop) $(NO_COLOR)"
-	@python3 -m http.server $(PORT) --bind 127.0.0.1 --directory $(DIR)/web
+	@python3 -m http.server $(PORT) --bind 127.0.0.1 --directory $(DIR)/src

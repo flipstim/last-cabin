@@ -22,8 +22,8 @@ repos:
     priority: 2
   - id: check-added-large-files
     name: "📁 filesystem /📝 files - check large files"
-    # Game assets (textures, height map, embedded GLB models) are large by nature.
-    exclude: '^web/.*\.(jpg|png|webp|json)$'
+    # Game assets (textures, height map, embedded GLB models) and vendored Three.js are large by nature.
+    exclude: '^src/(assets/.*\.(jpg|png|webp|json)|vendor/.*\.js)$'
     priority: 20
   - id: check-case-conflict
     name: "📁 filesystem /📝 files - check case conflicts"
