@@ -1,0 +1,12 @@
+{
+  "name": "derniere-benne",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Course de ski et de snowboard en 3D dans le navigateur",
+  "scripts": {
+    "start": "serve -l tcp://127.0.0.1:8000 src"
+  },
+  "devDependencies": {
+    "serve": "14.2.8"
+  }
+}

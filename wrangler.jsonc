@@ -3,6 +3,6 @@
 	"name": "derniere-benne",
 	"compatibility_date": "2026-12-24",
 	"assets": {
-		"directory": "./web"
+		"directory": "./src"
 	}
 }

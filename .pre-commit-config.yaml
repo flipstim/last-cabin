@@ -22,8 +22,8 @@ repos:
     priority: 2
   - id: check-added-large-files
     name: "📁 filesystem /📝 files - check large files"
-    # Game assets (textures, height map, embedded GLB models) are large by nature.
-    exclude: '^web/.*\.(jpg|png|webp|json)$'
+    # Game assets (textures, height map, embedded GLB models) and vendored Three.js are large by nature.
+    exclude: '^src/(assets/.*\.(jpg|png|webp|json)|vendor/.*\.js)$'
     priority: 20
   - id: check-case-conflict
     name: "📁 filesystem /📝 files - check case conflicts"
@@ -89,9 +89,12 @@ repos:
   - id: rumdl-fmt
     name: "📝 rumdl / Markdown formatting"
     priority: 8
+    # release-please writes CHANGELOG.md, with double blank lines (MD012).
+    exclude: "^CHANGELOG\\.md$"
   - id: rumdl-check
     name: "✅ rumdl / Markdown linting"
     priority: 20
+    exclude: "^CHANGELOG\\.md$"
 # shuck check --fix applies only lint fixes: the second entry formats.
 - repo: https://github.com/ewhauser/shuck
   rev: a38852e92aff3e3d1a64ae8358602f4c675576bd # frozen: v0.2.12

@@ -4,7 +4,9 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nlamirault/last-cabin/badge)](https://scorecard.dev/viewer/?uri=github.com/nlamirault/last-cabin)
 
 **Dernière benne** is a 3D downhill ski and snowboard racing game in French, built with
-[Three.js](https://threejs.org) and served as static files from `web/`.
+[Three.js](https://threejs.org) and served as static files from `src/`. Three.js r170 and the
+Saira Condensed font are vendored in `src/vendor/`, and `tools/` holds the scripts that made
+the textures and models, kept for reference.
 
 ## Features
 
@@ -15,7 +17,9 @@
 - Run it locally with any static HTTP server, for example:
 
 ```sh
-cd web && python3 -m http.server 8000
+make serve
+# or: python3 -m http.server 8000 --directory src
+# or: npm ci && npm start
 ```
 
 Then open <http://localhost:8000>.
@@ -27,5 +31,6 @@ See [CONTRIBUTING](CONTRIBUTING.md)
 
 ## License
 
-See [LICENSE](LICENSE). Third-party character and nature assets are credited in
-[LICENCE-personnages.txt](LICENCE-personnages.txt).
+See [LICENSE](LICENSE). Third-party licences ship with the game in
+[src/licences/](src/licences/): characters (Microsoft Rocketbox, MIT), firs and rocks
+(Poly Haven, CC0), Three.js (MIT) and the Saira Condensed font (OFL 1.1).
