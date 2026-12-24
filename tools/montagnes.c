@@ -17,13 +17,15 @@ static void erode(float*h,int n,int drops,int life,float er){float cell=S/n;
    if(s>cap||dh>0){am=dh>0?fminf(dh,s):(s-cap)*.25f;s-=am;}else{am=-fminf((cap-s)*er,-dh);s-=am;}
    am*=cell;p[0]+=am*(1-u)*(1-t);p[1]+=am*u*(1-t);p[n]+=am*(1-u)*t;p[n+1]+=am*u*t;
    v=sqrtf(fmaxf(0,v*v-dh*3));w*=.985f;x=X;y=Yy;}}}
+/* éboulement : aucune pente au-delà de l'angle donné, qui varie par zone (parois et versants doux) */
+static void talus(float*h,int n,int it,float lo,float hi){float cell=S/n;for(int k=0;k<it;k++){for(int j=1;j<n-1;j++)for(int i=1;i<n-1;i++){float*p=h+j*n+i;float m=lo+(hi-lo)*ss(.42f,.66f,vn(i*60.f/n+7,j*60.f/n+3));int o[4]={-1,1,-n,n};int b=0;float bd=0;for(int q=0;q<4;q++){float d=*p-p[o[q]];if(d>bd){bd=d;b=o[q];}}float x=bd-m*cell;if(x>0){*p-=x*.45f;p[b]+=x*.45f;}}}}
 static float*up(float*a,int n){int m=n*2;float*b=malloc(4l*m*m);for(int j=0;j<m;j++)for(int i=0;i<m;i++){float x=fminf(i*.5f,n-1.001f),y=fminf(j*.5f,n-1.001f);int I=x,J=y;float u=x-I,v=y-J;b[j*m+i]=(a[J*n+I]*(1-u)+a[J*n+I+1]*u)*(1-v)+(a[(J+1)*n+I]*(1-u)+a[(J+1)*n+I+1]*u)*v;}
  float*c=malloc(4l*m*m);memcpy(c,b,4l*m*m);for(int j=1;j<m-1;j++)for(int i=1;i<m-1;i++){float*p=b+j*m+i;c[j*m+i]=p[0]*.36f+(p[1]+p[-1]+p[m]+p[-m])*.11f+(p[m+1]+p[m-1]+p[-m+1]+p[-m-1])*.05f;}free(b);return c;}
 int main(){int n=1024;float*h=malloc(4l*n*n);
  for(int j=0;j<n;j++)for(int i=0;i<n;i++){float x=(i/(float)n-.5f)*S,z=(j/(float)n-.5f)*S,r=hypotf(x,z);float wx=(fb(x/1900+5,z/1900+3,3)-.44f)*1100,wz=(fb(x/1900+55,z/1900+31,3)-.44f)*1100;
-  float X=x+wx,Z=z+wz,a=1,s=0,f=1/2300.f,pr=1;for(int o=0;o<7;o++){float q=1-fabsf(vn(X*f+20+o*11,Z*f+40+o*5)*2-1);q*=q;s+=a*q*pr;pr=fminf(1,q*1.3f);a*=.5f;float t=X*.8f-Z*.6f;Z=X*.6f+Z*.8f;X=t;f*=2.03f;}
-  h[j*n+i]=-620+ss(1150,2900,r)*(s*1.12f-.30f)*1180*(.8f+.5f*ss(2500,5500,r))*(1-ss(5300,6000,r)*.5f);}
- erode(h,n,900000,70,.35f);float*g=up(h,n);n=2048;for(int j=0;j<n;j++)for(int i=0;i<n;i++)g[j*n+i]+=(fb(i*.11f,j*.11f,4)-.47f)*26*ss(-560,-200,g[j*n+i]);erode(g,n,2200000,45,.4f);
+  float X=x+wx,Z=z+wz,a=1,s=0,f=1/2300.f,pr=1;for(int o=0;o<7;o++){float q=1-fabsf(vn(X*f+20+o*11,Z*f+40+o*5)*2-1);q*=q;s+=a*q*pr;pr=fminf(1,q*1.15f);a*=.45f;float t=X*.8f-Z*.6f;Z=X*.6f+Z*.8f;X=t;f*=2.03f;}
+  h[j*n+i]=-620+ss(1150,2900,r)*(s*1.12f-.30f)*1120*(.8f+.5f*ss(2500,5500,r))*(1-ss(5300,6000,r)*.5f);}
+ erode(h,n,900000,70,.35f);talus(h,n,160,.62f,1.35f);float*g=up(h,n);n=2048;for(int j=0;j<n;j++)for(int i=0;i<n;i++)g[j*n+i]+=(fb(i*.11f,j*.11f,4)-.47f)*26*ss(-560,-200,g[j*n+i]);erode(g,n,1500000,45,.25f);talus(g,n,60,.75f,1.6f);
  FILE*f=fopen("h2048.raw","wb");fwrite(g,4,n*n,f);fclose(f);
  float*b=up(g,n);n=4096;float c=S/n;for(int j=0;j<n;j++)for(int i=0;i<n;i++)b[j*n+i]+=(fb(i*.13f,j*.13f,4)-.47f)*7*ss(-560,-300,b[j*n+i]);
  /* soleil */ float sx=-.80f,sy=.36f,sz=-.48f,L=sqrtf(sx*sx+sy*sy+sz*sz);sx/=L;sy/=L;sz/=L;
