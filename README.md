@@ -19,7 +19,6 @@ the textures and models, kept for reference.
 ```sh
 make serve
 # or: python3 -m http.server 8000 --directory src
-# or: npm ci && npm start
 ```
 
 Then open <http://localhost:8000>.
