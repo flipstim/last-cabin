@@ -23,6 +23,14 @@ make serve
 
 Then open <http://localhost:8000>.
 
+## Deploy
+
+The game runs on Cloudflare Workers Static Assets at <https://last-cabin.flipstim.xyz>.
+Cloudflare Workers Builds deploys every push to `main` with `npx wrangler deploy`, using
+[wrangler.jsonc](wrangler.jsonc) for the Worker name, the `src/` assets and the custom domain.
+To serve the game locally as Cloudflare does, run `npx wrangler@4 dev` and open
+<http://localhost:8787>.
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.

@@ -1,8 +1,27 @@
 {
-	// Dernière benne : site statique, servi par Workers Static Assets (pas de script Worker).
-	"name": "derniere-benne",
-	"compatibility_date": "2026-12-24",
-	"assets": {
-		"directory": "./src"
-	}
+  // Editor completion and validation for this file, from the Wrangler 4 configuration schema.
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  // Worker that Workers Builds deploys: the same name here ends its name mismatch warning.
+  "name": "flipstim-last-cabin",
+  // Workers runtime version, pinned so that a deploy never changes behaviour on its own.
+  "compatibility_date": "2026-12-24",
+  // Static site served by Workers Static Assets, no Worker script: only src/ is uploaded, so
+  // repository files such as this one are never served.
+  "assets": {
+    "directory": "./src"
+  },
+  // Custom domain already attached to this Worker, declared here so the deploy configuration
+  // matches it and lives in Git.
+  "routes": [
+    {
+      "pattern": "last-cabin.flipstim.xyz",
+      "custom_domain": true
+    }
+  ],
+  // Keep the workers.dev URL, restricted to the owner by Cloudflare Access; set explicitly so
+  // the deploy does not warn and the setting lives in Git.
+  "workers_dev": true,
+  // Keep the Preview URLs of each version, restricted to the owner by Cloudflare Access; set
+  // explicitly so the deploy does not warn and the setting lives in Git.
+  "preview_urls": true
 }
