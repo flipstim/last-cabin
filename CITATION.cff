@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: last-cabin
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Nicolas
+    family-names: Lamirault
+    email: nicolas.lamirault@gmail.com
+abstract: >-
+  Dernière benne, a 3D downhill ski and snowboard racing game in French built
+  with Three.js.
+keywords:
+  - game
+  - ski
+  - snowboard
+  - threejs
+  - webgl
+license: Apache-2.0
+repository-code: https://github.com/nlamirault/last-cabin
+url: https://github.com/nlamirault/last-cabin
