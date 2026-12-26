@@ -10,6 +10,9 @@
   "assets": {
     "directory": "./src"
   },
+  // Worker Previews run `npx wrangler preview` on branches that are not production and require a
+  // previews block. Empty: Previews need no settings distinct from production.
+  "previews": {},
   // Custom domain already attached to this Worker, declared here so the deploy configuration
   // matches it and lives in Git.
   "routes": [
