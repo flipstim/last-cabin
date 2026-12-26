@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/flipstim/last-cabin/compare/v0.2.0...v0.3.0) (2026-12-26)
+
+
+### 🚀 Features
+
+* add real relief, forests and lifts to every famous run ([#14](https://github.com/flipstim/last-cabin/issues/14)) ([457b426](https://github.com/flipstim/last-cabin/commit/457b4266541cb48acd1570c6d9251096ad58bf51))
+* rename the game to Last Cabin and add its logo ([#17](https://github.com/flipstim/last-cabin/issues/17)) ([07b14b1](https://github.com/flipstim/last-cabin/commit/07b14b191516c6787034cd99b029a278e9efc114))
+
+
+### 🐛 Bug Fixes
+
+* prek don't check assets ([#18](https://github.com/flipstim/last-cabin/issues/18)) ([5f6b3a5](https://github.com/flipstim/last-cabin/commit/5f6b3a5e1ec038a0176e7eb5d8014cb99afe9eaf))
+
 ## [0.2.0](https://github.com/flipstim/last-cabin/compare/v0.1.0...v0.2.0) (2026-12-26)
 
 
