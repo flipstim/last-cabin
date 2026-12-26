@@ -16,6 +16,7 @@ repos:
     priority: 0
   - id: end-of-file-fixer
     name: "📁 filesystem /📝 files - check end of file"
+    exclude: '\.geojson$'
     priority: 1
   - id: mixed-line-ending
     name: "📁 filesystem /📝 files - check line endings"
