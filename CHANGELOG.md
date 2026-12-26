@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/flipstim/last-cabin/compare/v0.2.0...v0.3.0) (2026-12-26)
+
+
+### 🚀 Features
+
+* add real relief, forests and lifts to every famous run ([#14](https://github.com/flipstim/last-cabin/issues/14)) ([457b426](https://github.com/flipstim/last-cabin/commit/457b4266541cb48acd1570c6d9251096ad58bf51))
+
 ## [0.2.0](https://github.com/flipstim/last-cabin/compare/v0.1.0...v0.2.0) (2026-12-26)
 
 
