@@ -1,35 +1,21 @@
 # last-cabin
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="src/assets/logo-fond-sombre.svg">
+    <img src="src/assets/logo-fond-clair.svg" alt="Last Cabin" width="480">
+  </picture>
+</p>
+
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/nlamirault/last-cabin/blob/main/LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nlamirault/last-cabin/badge)](https://scorecard.dev/viewer/?uri=github.com/nlamirault/last-cabin)
 
-**Dernière benne** is a 3D downhill ski and snowboard racing game in French, built with
-[Three.js](https://threejs.org) and served as static files from `src/`. Three.js r170 and the
-Saira Condensed font are vendored in `src/vendor/`, and `tools/` holds the scripts that made
-the textures and models, kept for reference.
-
-## Features
-
-- Pick Inès on skis or Marius on a snowboard and race your rival down an alpine piste at
-  golden hour.
-- Slide through hairpins, hit jumps and pass slower skiers to catch the last gondola.
-- Realistic snow, eroded peaks and textured firs; playable with keyboard or touch.
-- Run it locally with any static HTTP server, for example:
-
-```sh
-make serve
-# or: python3 -m http.server 8000 --directory src
-```
-
-Then open <http://localhost:8000>.
-
-## Deploy
-
-The game runs on Cloudflare Workers Static Assets at <https://last-cabin.flipstim.xyz>.
-Cloudflare Workers Builds deploys every push to `main` with `npx wrangler deploy`, using
-[wrangler.jsonc](wrangler.jsonc) for the Worker name, the `src/` assets and the custom domain.
-To serve the game locally as Cloudflare does, run `npx wrangler@4 dev` and open
-<http://localhost:8787>.
+**Last Cabin** is a 3D downhill ski and snowboard race that runs in the browser, built with
+[Three.js](https://threejs.org). The last gondola leaves from the bottom of the valley and only one
+seat is left: pick Inès on skis or Marius on a snowboard and get there before your rival, taking risks
+to score more points. Race famous runs of the Alps and the Pyrenees, such as Face de Bellevarde, the
+Grand Couloir or l'Àliga, rebuilt from their real trace, relief, forests and lifts. Play it at
+<https://last-cabin.flipstim.xyz>.
 
 ## Contributing
 
