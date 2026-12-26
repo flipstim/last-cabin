@@ -29,3 +29,5 @@ node_modules/
 # Game release bundles (single-file HTML and zip), published as release assets
 last-cabin-*.zip
 last-cabin-*/
+last-cabin.zip
+last-cabin/

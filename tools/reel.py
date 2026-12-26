@@ -2,8 +2,11 @@
 Sources : Mapterhorn (relief), IGN LiDAR HD (hauteur des arbres), OpenStreetMap (maisons, remontées)."""
 import json,math,os,re,sys,zlib,base64,subprocess,numpy as np
 from scipy import ndimage as nd
-import dem as D, ign, osm
-K=sys.argv[1];BB={'bellevarde':'bellevarde'}[K]
+import dem as D, ign, osm, vege
+# piste : source des arbres, remontée de la « dernière benne », télésiège, altitude de la limite des arbres
+REGL={'bellevarde':('ign','Olympique','Loyes Express',2050),'ok':('ign','Daille','Marmottes Express',2050),'verte':('ign','Bellevue','Kandahar',1950),'eclipse':('ign','Praz','Bouc Blanc',2050),
+'couloir':('ign','Saulire','Suisses',2050),'sarenne1':('ign','Pic Blanc 3','Herpie',1950),'sarenne2':('ign',None,'Herpie',1950),'aliga':('monde','TC10 Tarter','TSD4 Tarter',2300),'arias':('monde',None,'TSD Jorge Jordana',2150),'mur':('suisse',None,'Chavanette',1900)}
+K=sys.argv[1];BB=K;SRC,GO,TE,LIM=REGL[K]
 src=open('index.html').read();ln=src[src.index('\n  '+K+':{'):];geo=re.search(r'geo:\{c:(\[\[.*?\]\]),h:(\[.*?\]),r:([\d.]+)',ln,re.S)
 C=np.array(json.loads(geo[1]));HP=json.loads(geo[2]);lo,la=C[0];R=6371000*math.pi/180;cl=math.cos(math.radians(la))
 P=np.stack([(C[:,0]-lo)*R*cl,-(C[:,1]-la)*R],1);h0=HP[0]
@@ -51,9 +54,13 @@ def mnh(x0,z0,x1,z1,px):
     for j in range(0,h,B):
         for i in range(0,w,B):
             ww,hh=min(B,w-i),min(B,h-j);a,b=ll(x0+i*px,z0+(j+hh)*px),ll(x0+(i+ww)*px,z0+j*px)
-            q=ign.wms('IGNF_LIDAR-HD_MNH_ELEVATION.ELEVATIONGRIDCOVERAGE.WGS84G',a[1],a[0],b[1],b[0],ww,hh,'image/x-bil;bits=32')
-            if q and 'bil' in q[0]:o[j:j+hh,i:i+ww]=np.frombuffer(q[1],'<f4').reshape(hh,ww)
+            q=None if SRC=='monde' else ign.wms('IGNF_LIDAR-HD_MNH_ELEVATION.ELEVATIONGRIDCOVERAGE.WGS84G',a[1],a[0],b[1],b[0],ww,hh,'image/x-bil;bits=32')
+            if SRC=='monde':o[j:j+hh,i:i+ww]=-9999
+            elif q and 'bil' in q[0]:o[j:j+hh,i:i+ww]=np.frombuffer(q[1],'<f4').reshape(hh,ww)
             else:print('manque',i,j,q and q[1][:200])
+    if SRC!='ign':
+        from rasterio.transform import from_origin
+        a=ll(x0,z0);T_=from_origin(a[0],a[1],px/(R*cl),px/R);v=getattr(vege,SRC)(T_,(h,w),px);tr=o<-100;print('hors France',tr.mean().round(2),'couvert',(~np.isnan(v)).mean().round(2));o=np.where(tr|(o<=0)&~np.isnan(v),v,o)
     return np.nan_to_num(np.clip(o,0,80))
 F=cache('mnh2',lambda:mnh(ctr[0]-4000,ctr[1]-4000,ctr[0]+4000,ctr[1]+4000,2.5))
 E=osm_=json.load(open(f'osm/{BB}.json'))['elements'];xy=lambda g:np.array([((q['lon']-lo)*R*cl,-(q['lat']-la)*R) for q in g if q])
@@ -69,7 +76,7 @@ def masque(x0,z0,w,h,px,bat,cab):
 m=masque(ctr[0]-4000,ctr[1]-4000,3200,3200,2.5,6,16);fo=nd.uniform_filter(((F>3)&~m).astype(np.float32),7)
 fr=np.where(r[:,None]<3900,lit(fo,2.5,PX,PZ),0)
 # au-delà : forêt probable d'après l'altitude, comme en Haute-Tarentaise
-alt=H+h0;loin=np.clip((2050-alt)/250,0,1)*np.clip((alt-1000)/200,.3,1)*.75;fr=np.where(r[:,None]<3500,fr,loin)
+alt=H+h0;loin=np.clip((LIM-alt)/250,0,1)*np.clip((alt-1000)/200,.3,1)*.75;fr=np.where(r[:,None]<3500,fr,loin)
 # --- arbres un par un
 px=1.0;mg=620;x0,z0=np.floor(P.min(0)-mg);x1,z1=np.ceil(P.max(0)+mg);w,h=int(x1-x0),int(z1-z0)
 Z=cache('mnh1',lambda:mnh(x0,z0,x1,z1,px));m=masque(x0,z0,w,h,px,4,18);Zs=nd.gaussian_filter(np.where(m[:Z.shape[0],:Z.shape[1]],0,Z),.7)
@@ -82,7 +89,9 @@ for i in o:
     if mort[i]:continue
     for q in kd.query_ball_point((tx[i],tz[i]),1.6+hh[i]*.10):
         if q!=i:mort[q]=True
-tx,tz,hh=tx[~mort],tz[~mort],hh[~mort];dp=cKDTree(T[:,:2]).query(np.c_[tx,tz])[0];ty=lit(G[0],SZ[0],tx-ctr[0],tz-ctr[1])
+tx,tz,hh=tx[~mort],tz[~mort],hh[~mort]
+dp=cKDTree(T[:,:2]).query(np.c_[tx,tz])[0];q=np.argsort(dp)[:13000];tx,tz,hh=tx[q],tz[q],hh[q]
+dp=cKDTree(T[:,:2]).query(np.c_[tx,tz])[0];ty=lit(G[0],SZ[0],tx-ctr[0],tz-ctr[1])
 print('arbres',len(tx),'hauteur médiane',np.median(hh).round(1),'à moins de 200 m',(dp<200).sum(),'sur la piste',(dp<16).sum())
 # --- maisons : rectangle d'aire minimale, hauteur LiDAR
 B=[]
@@ -99,18 +108,22 @@ for e in E:
     _,cx,cz,an,L,l=best
     i,j=int((cx-ctr[0]+4000)/2.5),int((cz-ctr[1]+4000)/2.5)
     if not(4<i<3196 and 4<j<3196):continue
-    n=max(1,int(min(L,l)/5));f=F[j-n:j+n+1,i-n:i+n+1];hb=float(np.percentile(f,75));hb=hb if hb>2.2 else 5.5
+    n=max(1,int(min(L,l)/5));f=F[j-n:j+n+1,i-n:i+n+1];hb=float(np.percentile(f,75));hb=hb if hb>2.2 else float(re.sub(r'[^0-9.]','',e['tags'].get('building:levels','')) or 2)*2.9+1
     if l>L:L,l,an=l,L,an+math.pi/2
     B.append((cx,cz,lit(G[0],7.0,np.array([cx-ctr[0]]),np.array([cz-ctr[1]]))[0],an,L,l,min(hb,28)))
 B=np.array(B,np.float32);print('maisons',len(B),'hauteur médiane',np.median(B[:,6]).round(1))
-LI=[{'n':e['tags'].get('name'),'t':e['tags']['aerialway'],'p':xy(e['geometry']).round(1).tolist()} for e in E if e.get('tags',{}).get('aerialway') in('gondola','chair_lift')]
-for l in LI:
-    if l['n'] in('Olympique','Loyes Express'):print(l['n'],[(p,round(float(Z[int(p[1]-z0)-6:int(p[1]-z0)+7,int(p[0]-x0)-6:int(p[0]-x0)+7].max()),1)) for p in l['p']][:8])
+LI=[{'n':e['tags'].get('name'),'t':e['tags']['aerialway'],'p':xy(e['geometry']).round(1).tolist()} for e in E if e.get('tags',{}).get('aerialway') in('gondola','chair_lift','cable_car')]
+for n in(GO,TE):
+    if n and not any(l['n']==n for l in LI):print('ABSENTE',n)
+LI=[l for l in LI if l['n'] in(GO,TE)]
 # --- nappe fine sous le couloir de la piste (4 m)
 c=4.0;X0,Z0=np.floor(P.min(0)-330);nx,nz=np.ceil((P.max(0)+330-(X0,Z0))/c).astype(int)+1
 def fin():
     X,Zz=np.meshgrid(X0+np.arange(nx)*c,Z0+np.arange(nz)*c);LO,LA=ll(X,Zz);M=D.mosaique(LO.min(),LA.min(),LO.max(),LA.max(),15);return (D.ech(*M,15,LO,LA)-h0).astype(np.float32)
 Hf=nd.gaussian_filter(cache('fin',fin),.6)
+# --- nappe large (20 m), pour les remontées qui sortent du couloir
+nl=300;g=(np.arange(nl)-nl/2)*20.;XL,ZL=np.meshgrid(g,g);HL=lit(G[0],SZ[0],XL,ZL)
+AQ=.125
 # --- écriture : écarts successifs, octets séparés, compressés
 def code(a):
     a=np.round(a).astype(np.int32);d=np.diff(a,axis=1,prepend=0);d[:,0]=np.diff(a[:,0],prepend=0);z=((d<<1)^(d>>31)).astype(np.uint16);return base64.b64encode(zlib.compress((z&255).astype(np.uint8).tobytes()+(z>>8).astype(np.uint8).tobytes(),9)).decode()
@@ -120,8 +133,9 @@ def tient(a):# valeur conservée hors du visible : rien à coder
     idx=np.where(vis,np.arange(NA),0);np.maximum.accumulate(idx,1,out=idx);return np.take_along_axis(a,idx,1)
 q=np.clip(r*.0004,.1,4)[:,None]  # précision qui baisse avec la distance
 o={'A':round(A,6),'c':[round(float(v),2) for v in ctr],'fin':{'x':float(X0),'z':float(Z0),'c':c,'nx':int(nx),'nz':int(nz),'q':.1,'h':code(Hf/.1)},
+ 'large':{'x':float(ctr[0]+g[0]),'z':float(ctr[1]+g[0]),'c':20.,'nx':nl,'nz':nl,'q':.25,'h':code(HL/.25)},'g':GO,'t':TE,'aq':AQ,
  'pol':{'na':NA,'nr':NR,'r0':R0,'r1':R1,'h':code(tient(H/q)),'v':base64.b64encode(zlib.compress(np.packbits(vis).tobytes(),9)).decode(),'s':[oct(tient((SH[...,k]//17)*17)) for k in range(3)],'m':oct(tient(np.round(np.clip(rk,0,1)*15).astype(int)*16+np.round(np.clip(fr,0,1)*15).astype(int)))},
- 'arb':base64.b64encode(zlib.compress(np.stack([tx*10,tz*10,ty*10,hh*10]).astype('<i2').tobytes(),9)).decode() if abs(tx).max()<3270 else None,
+ 'arb':(np.abs(np.r_[tx,tz]).max()<4090 or sys.exit('trop loin')) and base64.b64encode(zlib.compress(np.stack([tx/AQ,tz/AQ,ty/AQ,hh/AQ]).round().astype('<i2').tobytes(),9)).decode() ,
  'mai':[[round(float(v),1) if i!=3 else round(float(v),3) for i,v in enumerate(b)] for b in B],'rem':LI}
 json.dump(o,open(f'reel_{K}.json','w'),separators=(',',':'),ensure_ascii=False);print('fichier',os.path.getsize(f'reel_{K}.json')//1024,'Ko',{k:len(json.dumps(v))//1024 for k,v in o.items()})
 i=np.argmin(abs(r-900));Image.fromarray(np.where(vis,(SH[...,0]),40).astype(np.uint8)).save('/tmp/v0.png')
