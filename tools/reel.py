@@ -4,7 +4,8 @@ import json,math,os,re,sys,zlib,base64,subprocess,numpy as np
 from scipy import ndimage as nd
 import dem as D, ign, osm, vege
 # piste : source des arbres, remontée de la « dernière benne », télésiège, altitude de la limite des arbres
-REGL={'bellevarde':('ign','Olympique','Loyes Express',2050),'ok':('ign','Daille','Marmottes Express',2050),'verte':('ign','Bellevue','Kandahar',1950),'eclipse':('ign','Praz','Bouc Blanc',2050),
+REGL={'tunnel':('ign','Pic Blanc 3','Lac Blanc',1950),'solaise':('ign','Solaise','Village',2050),'laisinant':('ign','Fornet','Laisinant',2050),
+'bellevarde':('ign','Olympique','Loyes Express',2050),'ok':('ign','Daille','Marmottes Express',2050),'verte':('ign','Bellevue','Kandahar',1950),'eclipse':('ign','Praz','Bouc Blanc',2050),
 'couloir':('ign','Saulire','Suisses',2050),'sarenne1':('ign','Pic Blanc 3','Herpie',1950),'sarenne2':('ign',None,'Herpie',1950),'aliga':('monde','TC10 Tarter','TSD4 Tarter',2300),'arias':('monde',None,'TSD Jorge Jordana',2150),'mur':('suisse',None,'Chavanette',1900)}
 K=sys.argv[1];BB=K;SRC,GO,TE,LIM=REGL[K]
 src=open('index.html').read();ln=src[src.index('\n  '+K+':{'):];geo=re.search(r'geo:\{c:(\[\[.*?\]\]),h:(\[.*?\]),r:([\d.]+)',ln,re.S)
