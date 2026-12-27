@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0](https://github.com/flipstim/last-cabin/compare/v0.3.0...v0.4.0) (2026-12-27)
+
+
+### 🚀 Features
+
+* add extreme runs, a giant slalom and a helmet-view menu ([#21](https://github.com/flipstim/last-cabin/issues/21)) ([4ed94d8](https://github.com/flipstim/last-cabin/commit/4ed94d8acf51615f0b6a8a9d934a9b6782872361))
+* make terrain, trees, clouds and ski pose look more real ([#19](https://github.com/flipstim/last-cabin/issues/19)) ([38bf6d1](https://github.com/flipstim/last-cabin/commit/38bf6d1997f94ce97149c3b1a61a86c6d568e8f3))
+* translate the game into English, Spanish and Basque ([#22](https://github.com/flipstim/last-cabin/issues/22)) ([7849f58](https://github.com/flipstim/last-cabin/commit/7849f585021e1e7d3930016133c3f926d53f65ca))
+
 ## [0.3.0](https://github.com/flipstim/last-cabin/compare/v0.2.0...v0.3.0) (2026-12-26)
 
 
