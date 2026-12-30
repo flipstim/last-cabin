@@ -12,7 +12,7 @@
 
 **Last Cabin** is a 3D downhill ski and snowboard race that runs in the browser, built with
 [Three.js](https://threejs.org). The last gondola leaves from the bottom of the valley and only one
-seat is left: pick Inès on skis or Marius on a snowboard and get there before your rival, taking risks
+seat is left: pick Inès or Marius, skis or a snowboard, and get there before your rival, taking risks
 to score more points. Race famous runs of the Alps and the Pyrenees, such as Face de Bellevarde, the
 Grand Couloir or l'Àliga, rebuilt from their real trace, relief, forests and lifts. Play it at
 <https://last-cabin.flipstim.xyz>.
