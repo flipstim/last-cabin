@@ -31,8 +31,8 @@
 // --- menu
 ['Réglages','Settings','Ajustes','Ezarpenak'],['À propos','About','Acerca de','Honi buruz'],['Retour','Back','Volver','Itzuli'],['Valider','Done','Aceptar','Onartu'],['Langue','Language','Idioma','Hizkuntza'],
 ['Les panneaux au bord de la piste changent au prochain chargement.','Signs beside the run change the next time the game loads.','Los carteles de la pista cambian en la próxima carga.','Pistako kartelak hurrengo kargan aldatuko dira.'],
-['Inès, à ski','Inès, on skis','Inès, con esquís','Inès, eskiekin'],['Plus rapide en schuss','Faster in a tuck','Más rápida en schuss','Azkarragoa schuss jarreran'],
-['Marius, en snowboard','Marius, on a snowboard','Marius, con snowboard','Marius, snowboardarekin'],['Dérape mieux','Skids better','Derrapa mejor','Hobeto irristatzen da'],
+['Femme','Woman','Mujer','Emakumea'],['Homme','Man','Hombre','Gizona'],['Ski','Ski','Esquí','Eskia'],['Snowboard','Snowboard','Snowboard','Snowboarda'],['Personnage','Character','Personaje','Pertsonaia'],['Discipline','Discipline','Disciplina','Diziplina'],['Plus rapide en schuss','Faster in a tuck','Más rápida en schuss','Azkarragoa schuss jarreran'],
+['Dérape mieux','Skids better','Derrapa mejor','Hobeto irristatzen da'],
 ['Partir','Go','Salir','Abiatu'],['Toutes les pistes','All runs','Todas las pistas','Pista guztiak'],['Choisir une piste','Choose a run','Elegir una pista','Aukeratu pista'],['Pistes','Runs','Pistas','Pistak'],['Conditions','Conditions','Condiciones','Baldintzak'],['Piste de ski en 3D','Ski run in 3D','Pista de esquí en 3D','Eski-pista 3Dn'],
 ['Ton matériel','Your gear','Tu material','Zure materiala'],['Choisir ton matériel','Choose your gear','Elegir tu material','Aukeratu zure materiala'],
 ['Tu es sur la piste du jour',"You're on today's run",'Estás en la pista del día','Eguneko pistan zaude'],['Piste du jour : {a}',"Today's run: {a}",'Pista del día: {a}','Eguneko pista: {a}'],
