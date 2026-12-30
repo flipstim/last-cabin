@@ -30,7 +30,7 @@ for i in range(15):
 T=cv2.GaussianBlur(T,(0,0),.9,borderType=cv2.BORDER_WRAP if False else cv2.BORDER_REFLECT)
 nrm(T+cr*.12*1,1.5,'tracks.jpg',np.clip(.5+T*.4,0,1))
 # roche
-rk=np.abs(spec(1.7,4,300,1,2.2));rk2=np.abs(spec(1.6,8,400));R=-(rk*1.1+rk2*.45)+spec(1.0,60,450)*.07;nrm(R,1.1,'rock.jpg')
+rk=np.abs(spec(1.7,4,300,1,2.2));rk2=np.abs(spec(1.6,8,400));R=-(rk*1.1+rk2*.45)+spec(1.0,60,450)*.07
 # branche d'épicéa
 import cairocffi as C
 W,H=1024,640;s=C.ImageSurface(C.FORMAT_ARGB32,W,H);z=C.Context(s);z.set_line_cap(C.LINE_CAP_ROUND)
