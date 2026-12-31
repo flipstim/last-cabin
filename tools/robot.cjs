@@ -2,7 +2,7 @@
 // node tools/robot.cjs [dossier du jeu] [pistes séparées par des virgules, ou « tout »]   (demande Playwright et Chromium)
 // Pour aller vite, le temps est simulé : la fluidité réelle se mesure sur ton écran, avec la touche F.
 const fs=require('fs'),path=require('path');let chromium;for(const m of['playwright','/opt/npm-tools/node_modules/playwright'])try{({chromium}=require(m));break}catch(e){}
-const dir=path.resolve(process.argv[2]||'src'),TOUT='bleue rouge noire nocturne bellevarde ok verte eclipse couloir sarenne1 sarenne2 aliga arias mur'.split(' '),L=!process.argv[3]||/^(tout|all)$/.test(process.argv[3])?TOUT:process.argv[3].split(',');
+const dir=path.resolve(process.argv[2]||'src'),TOUT='bleue rouge noire nocturne bellevarde ok verte eclipse couloir sarenne1 sarenne2 aliga arias mur petit stade face bois'.split(' '),L=!process.argv[3]||/^(tout|all)$/.test(process.argv[3])?TOUT:process.argv[3].split(',');
 const MIME={html:'text/html',js:'text/javascript',json:'application/json',jpg:'image/jpeg',png:'image/png',webp:'image/webp',woff2:'font/woff2'},MAXTRI=2000000,MAXAPP=750;
 const CROCHET='self.DBG={get P(){return P},get race(){return race},get cd(){return cd},get mode(){return mode},step,draw,R,at,tr,FIN,W,kick,near};if(stop)self.G={';
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let rates=0;
