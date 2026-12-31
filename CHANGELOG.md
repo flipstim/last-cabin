@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.0](https://github.com/flipstim/last-cabin/compare/v0.4.0...v0.5.0) (2026-12-31)
+
+
+### 🚀 Features
+
+* add ragdoll falls, combos and physical feedback ([#23](https://github.com/flipstim/last-cabin/issues/23)) ([78174aa](https://github.com/flipstim/last-cabin/commit/78174aa627232e501173b92fb2927dd53c0d71c2))
+* add slalom and freeride modes ([#27](https://github.com/flipstim/last-cabin/issues/27)) ([4d573ec](https://github.com/flipstim/last-cabin/commit/4d573ec88080b3d0330fa7c9b221a67c4caeff7a))
+* choose the character and the discipline separately ([#26](https://github.com/flipstim/last-cabin/issues/26)) ([ef4921a](https://github.com/flipstim/last-cabin/commit/ef4921a0807b35000799aaff825e2856e63fe863))
+* use scanned cliffs for rock surfaces ([#25](https://github.com/flipstim/last-cabin/issues/25)) ([88c3647](https://github.com/flipstim/last-cabin/commit/88c3647e32c24a13452fef4eb8dd17b4e10158fe))
+
 ## [0.4.0](https://github.com/flipstim/last-cabin/compare/v0.3.0...v0.4.0) (2026-12-27)
 
 
